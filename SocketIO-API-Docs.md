@@ -13,12 +13,26 @@ Connecting to the server using SocketIO looks a bit like this.
 ***
 Here we are setting the authorization headers to be our token.
 
-## Server Side Events
+# Server Side Events
 ## Join
 `join` uuid [integer] -> `join_error` || `join_success` -> { status: 'join status' }
-### Joins a room at ID, your client will begin to receive messages corresponding to that room. See REST API for getting uuids from names.
+### Joins a room at ID, your client will begin to receive messages corresponding to that room. Sends an event to join_error or join_success on success or fail See REST API for getting uuids from names.
 ## Leave
-`leave` null -> null
+`leave`
 ### Unsubscribe from message events.
 ## Live
-`live` null -> { id: 1, username: 'kamaii' }
+`live` -> { uuid: 1, username: 'kamaii' }
+### Sends a user object when a user goes live
+## Offline
+`offline` -> { uuid: 1, username: 'kamaii' }
+### Sends a user object when a user goes offline
+## User Status
+`user_status` -> { uuid: 1, username: 'kamaii' }
+### Sends a user object when a users status changes, i.e. from online, away, live, etc.
+## `user_join` => { uuid: 1, username: 'kamaii' }
+### Sends a user object when a user joins the room that you are in.
+## `user_leave` => { uuid: 1, username: 'kamaii' }
+### Sends a user object when a user leaves the room that you are in.
+## `viewer_change` => { count: 1234, streamId: 1 }
+### Sends the updated view count of a stream.
+
