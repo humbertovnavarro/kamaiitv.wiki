@@ -31,12 +31,12 @@ Here we are setting the authorization headers to be our token.
 `user_status` -> { uuid: 1, username: 'kamaii' }
 ### Sends a user object when a users status changes, i.e. from online, away, live, etc.
 ## User Join
-`user_join` => { uuid: 1, username: 'kamaii' }
+`user_join` -> { uuid: 1, username: 'kamaii' }
 ### Sends a user object when a user joins the room that you are in.
 ## User Leave
-`user_leave` => { uuid: 1, username: 'kamaii' }
+`user_leave` -> { uuid: 1, username: 'kamaii' }
 ### Sends a user object when a user leaves the room that you are in.
 ## Viewer Change
-`viewer_change` => { count: 1234, streamId: 1 }
+`viewer_change` -> { count: 1234, streamId: 1 }
 ### Sends the updated view count of a stream.
 
