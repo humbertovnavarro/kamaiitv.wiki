@@ -3,15 +3,15 @@
 ## Authorization
 In order to authenticate with the KamaiiTV SocketIO API, you must first get your hands on a token, for now, create a new user and grab it from local storage in your browser. I won't care if you self bot, just don't be mean to my server.
 Connecting to the server using SocketIO looks a bit like this.
-***
-// Set the authorization object to our token
+```
+    // Set auth headers to web token
     const params = {
       auth: {
         token: 'yourusertokenhere'
       }
     }
     const myCoolSocket = io('', params);
-***
+```
 # Server Side Events
 ## Join
 `join` uuid [integer] -> `join_error` || `join_success` -> { status: 'join status' }
